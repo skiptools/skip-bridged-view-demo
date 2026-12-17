@@ -9,9 +9,9 @@ let package = Package(
         .library(name: "SkipBridgedViewDemo", targets: ["SkipBridgedViewDemo"]),
     ],
     dependencies: [
-        .package(url: "https://source.skip.tools/skip.git", from: "1.2.1"),
-        .package(url: "https://source.skip.tools/skip-ui.git", from: "1.0.0"),
-        .package(url: "https://source.skip.tools/skip-bridge.git", "0.0.0"..<"2.0.0"),
+        .package(url: "https://github.com/skiptools/skip.git", from: "1.2.1"),
+        .package(url: "https://github.com/skiptools/skip-ui.git", from: "1.0.0"),
+        .package(url: "https://github.com/skiptools/skip-bridge.git", "0.0.0"..<"2.0.0"),
     ],
     targets: [
         .target(name: "SkipBridgedViewDemo", dependencies: [
@@ -26,7 +26,7 @@ let package = Package(
 )
 
 if Context.environment["SKIP_BRIDGE"] ?? "0" != "0" {
-    package.dependencies += [.package(url: "https://source.skip.tools/skip-fuse-ui.git", from: "1.0.0")]
+    package.dependencies += [.package(url: "https://github.com/skiptools/skip-fuse-ui.git", from: "1.0.0")]
     package.targets.forEach({ target in
         target.dependencies += [.product(name: "SkipFuseUI", package: "skip-fuse-ui")]
     })
